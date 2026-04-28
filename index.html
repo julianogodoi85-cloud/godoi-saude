@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Godoi Corretora de Plano de Saúde — Planos PME em São Paulo</title>
+  <meta name="description" content="Planos de saúde empresariais para PMEs em São Paulo. Sulamérica, Bradesco, Amil, Porto Seguro, HapVida, Prevent Senior. Cotação gratuita."/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0b1f3a;
+      --navy2:  #112847;
+      --teal:   #0ea5a0;
+      --teal2:  #14c5bf;
+      --gold:   #e8c547;
+      --white:  #f0f6ff;
+      --gray:   #8ba3be;
+      --light:  #ddeaf7;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #071525 0%, #0b1f3a 50%, #0d2b4a 100%);
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(14,165,160,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(232,197,71,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .grid-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(14,165,160,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,160,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── NAV ──────────────────────────────────────────────────────── */
+    nav {
+      position: relative; z-index: 10;
+      padding: 24px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(14,165,160,0.15);
+    }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 20px; font-weight: 600;
+      color: var(--white); letter-spacing: -0.3px;
+    }
+    .logo span { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--navy);
+      border: none; padding: 10px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 600;
+      border-radius: 3px; cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--teal2); }
+
+    /* ── HERO CONTENT ─────────────────────────────────────────────── */
+    .hero-content {
+      flex: 1; display: flex; align-items: center;
+      padding: 60px 40px 80px;
+      position: relative; z-index: 2;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      gap: 60px;
+    }
+    .hero-left { flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(14,165,160,0.4);
+      background: rgba(14,165,160,0.07);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 12px; color: var(--teal);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--teal); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 300; line-height: 1.1;
+      letter-spacing: -1px; margin-bottom: 24px;
+      color: var(--white);
+    }
+    h1 em { font-style: italic; color: var(--teal); }
+    h1 strong { font-weight: 600; }
+    .hero-sub {
+      font-size: 17px; color: var(--gray);
+      line-height: 1.7; margin-bottom: 36px;
+      font-weight: 300; max-width: 480px;
+    }
+    .hero-stats {
+      display: flex; gap: 32px; margin-bottom: 40px;
+    }
+    .stat { border-left: 2px solid var(--teal); padding-left: 14px; }
+    .stat-n {
+      font-family: 'Fraunces', serif;
+      font-size: 28px; font-weight: 600; color: var(--white);
+      line-height: 1;
+    }
+    .stat-l { font-size: 12px; color: var(--gray); margin-top: 3px; }
+
+    /* ── FORM CARD ────────────────────────────────────────────────── */
+    .form-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(14,165,160,0.2);
+      border-radius: 12px; padding: 36px;
+      width: 380px; flex-shrink: 0;
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+    .form-card::before {
+      content: '';
+      position: absolute; top: 0; left: 24px; right: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    }
+    .form-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px; font-weight: 400;
+      margin-bottom: 6px; color: var(--white);
+    }
+    .form-sub { font-size: 13px; color: var(--gray); margin-bottom: 24px; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: 11px;
+      color: var(--gray); letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .field input, .field select {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px; padding: 12px 14px;
+      color: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: 14px; transition: border 0.2s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .field input::placeholder { color: rgba(255,255,255,0.25); }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: rgba(14,165,160,0.06);
+    }
+    .field select option { background: #0b1f3a; color: var(--white); }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾'; position: absolute;
+      right: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--gray); pointer-events: none; font-size: 12px;
+    }
+    .submit-btn {
+      width: 100%; background: var(--teal);
+      color: var(--navy); border: none;
+      padding: 14px; font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 700;
+      border-radius: 4px; cursor: pointer;
+      margin-top: 6px; transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .submit-btn:hover { background: var(--teal2); transform: translateY(-1px); }
+    .form-note {
+      font-size: 11px; color: var(--gray);
+      text-align: center; margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── OPERADORAS ───────────────────────────────────────────────── */
+    .operadoras {
+      background: rgba(0,0,0,0.2);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 24px 40px;
+      position: relative; z-index: 2;
+    }
+    .op-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; gap: 24px;
+      flex-wrap: wrap;
+    }
+    .op-label {
+      font-size: 11px; color: var(--gray);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      white-space: nowrap; font-weight: 500;
+    }
+    .op-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.1); }
+    .op-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .op-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px; padding: 5px 14px;
+      font-size: 12px; color: var(--light);
+      font-weight: 500; transition: all 0.2s;
+    }
+    .op-tag:hover {
+      background: rgba(14,165,160,0.1);
+      border-color: rgba(14,165,160,0.4);
+      color: var(--teal2);
+    }
+
+    /* ── SECTION ──────────────────────────────────────────────────── */
+    section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+
+    /* ── POR QUE ──────────────────────────────────────────────────── */
+    .section-label {
+      font-size: 11px; color: var(--teal);
+      letter-spacing: 2px; text-transform: uppercase;
+      font-weight: 600; margin-bottom: 16px;
+    }
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 300; line-height: 1.2;
+      letter-spacing: -0.5px; margin-bottom: 16px;
+    }
+    h2 em { font-style: italic; color: var(--teal); }
+    .section-sub {
+      font-size: 16px; color: var(--gray);
+      line-height: 1.7; font-weight: 300;
+      max-width: 520px; margin-bottom: 48px;
+    }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px; padding: 28px;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .card:hover { border-color: rgba(14,165,160,0.25); transform: translateY(-3px); }
+    .card:hover::before { transform: scaleX(1); }
+    .card-icon {
+      font-size: 28px; margin-bottom: 16px;
+      display: block;
+    }
+    .card-title {
+      font-family: 'Fraunces', serif;
+      font-size: 17px; font-weight: 400;
+      margin-bottom: 10px; color: var(--white);
+    }
+    .card-text { font-size: 14px; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+    /* ── COMO FUNCIONA ────────────────────────────────────────────── */
+    .steps-bg {
+      background: rgba(14,165,160,0.04);
+      border-top: 1px solid rgba(14,165,160,0.1);
+      border-bottom: 1px solid rgba(14,165,160,0.1);
+    }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .step {
+      padding: 32px 28px; position: relative;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .step:last-child { border-right: none; }
+    .step-n {
+      font-family: 'Fraunces', serif;
+      font-size: 48px; font-weight: 600;
+      color: rgba(14,165,160,0.2);
+      line-height: 1; margin-bottom: 12px;
+    }
+    .step-title {
+      font-size: 15px; font-weight: 600;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .step-text { font-size: 13px; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+    /* ── CTA FINAL ────────────────────────────────────────────────── */
+    .cta-section {
+      text-align: center; padding: 80px 40px;
+      background: linear-gradient(135deg, #071525, #0b1f3a);
+      border-top: 1px solid rgba(14,165,160,0.15);
+    }
+    .cta-section h2 { margin: 0 auto 16px; max-width: 600px; }
+    .cta-section p { color: var(--gray); font-size: 16px; margin-bottom: 36px; font-weight: 300; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--teal); color: var(--navy);
+      padding: 16px 40px; font-size: 15px;
+      font-weight: 700; border-radius: 4px;
+      text-decoration: none; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cta-btn:hover { background: var(--teal2); transform: translateY(-2px); }
+
+    /* ── FOOTER ───────────────────────────────────────────────────── */
+    footer {
+      background: #071525;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 24px 40px;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 16px; color: var(--gray);
+    }
+    .footer-logo span { color: var(--teal); }
+    .footer-text { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+    /* ── SUCCESS ──────────────────────────────────────────────────── */
+    .success-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(7,21,37,0.95);
+      z-index: 100; align-items: center;
+      justify-content: center; flex-direction: column;
+      text-align: center; padding: 40px;
+    }
+    .success-overlay.show { display: flex; }
+    .success-icon { font-size: 56px; margin-bottom: 24px; }
+    .success-title {
+      font-family: 'Fraunces', serif;
+      font-size: 32px; font-weight: 300;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .success-sub { font-size: 16px; color: var(--gray); max-width: 400px; line-height: 1.6; }
+    .success-wa {
+      display: inline-block; margin-top: 28px;
+      background: #25d366; color: #fff;
+      padding: 14px 32px; border-radius: 4px;
+      font-weight: 700; text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: opacity 0.2s;
+    }
+    .success-wa:hover { opacity: 0.85; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-content { flex-direction: column; padding: 40px 24px 60px; gap: 40px; }
+      .form-card { width: 100%; }
+      .cards { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      nav { padding: 20px 24px; }
+      section { padding: 60px 24px; }
+      .hero-stats { gap: 20px; }
+      .operadoras { padding: 20px 24px; }
+    }
+    @media (max-width: 500px) {
+      .steps { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+    }
+
+    /* ── ANIMATIONS ───────────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grid-bg"></div>
+
+  <nav>
+    <div class="logo">Godoi <span>Corretora</span> de Plano de Saúde</div>
+    <a href="#formulario" class="nav-cta">Cotação Gratuita</a>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-left fade-up">
+      <div class="hero-badge">Especialista em PME</div>
+      <h1>
+        Seu time merece um<br/>
+        <em>plano de saúde</em><br/>
+        <strong>que cabe no orçamento.</strong>
+      </h1>
+      <p class="hero-sub">
+        Comparamos as melhores operadoras do mercado e encontramos o plano ideal para sua empresa — sem burocracia, sem custo de consultoria.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-n">6+</div>
+          <div class="stat-l">Operadoras parceiras</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">48h</div>
+          <div class="stat-l">Para ter sua cotação</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">0</div>
+          <div class="stat-l">Custo de consultoria</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card fade-up" id="formulario" style="transition-delay: 0.15s">
+      <div class="form-title">Cotação Gratuita</div>
+      <div class="form-sub">Preencha e recebo seu contato em até 24h</div>
+      <form id="leadForm">
+        <div class="field">
+          <label>Nome completo</label>
+          <input type="text" name="nome" placeholder="Seu nome" required/>
+        </div>
+        <div class="field">
+          <label>WhatsApp</label>
+          <input type="tel" name="whatsapp" placeholder="(11) 99999-9999" required/>
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input type="email" name="email" placeholder="seu@email.com.br" required/>
+        </div>
+        <div class="field">
+          <label>Nome da empresa</label>
+          <input type="text" name="empresa" placeholder="Razão social ou nome fantasia" required/>
+        </div>
+        <div class="field">
+          <label>Número de funcionários</label>
+          <div class="select-wrap">
+            <select name="funcionarios" required>
+              <option value="" disabled selected>Selecione</option>
+              <option>2 a 5 funcionários</option>
+              <option>6 a 15 funcionários</option>
+              <option>16 a 30 funcionários</option>
+              <option>31 a 80 funcionários</option>
+              <option>Mais de 80 funcionários</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Operadora de preferência (opcional)</label>
+          <div class="select-wrap">
+            <select name="operadora">
+              <option value="">Sem preferência — quero comparar</option>
+              <option>Sulamérica</option>
+              <option>Bradesco Saúde</option>
+              <option>Amil</option>
+              <option>Porto Seguro Saúde</option>
+              <option>HapVida</option>
+              <option>Prevent Senior</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Quero minha cotação gratuita →</button>
+        <p class="form-note">🔒 Seus dados são confidenciais. Sem spam.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- OPERADORAS -->
+  <div class="operadoras">
+    <div class="op-inner">
+      <span class="op-label">Operadoras</span>
+      <div class="op-divider"></div>
+      <div class="op-list">
+        <span class="op-tag">Sulamérica</span>
+        <span class="op-tag">Bradesco Saúde</span>
+        <span class="op-tag">Amil</span>
+        <span class="op-tag">Porto Seguro</span>
+        <span class="op-tag">HapVida</span>
+        <span class="op-tag">Prevent Senior</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POR QUE GODOI -->
+<section class="fade-up">
+  <div class="section-label">Por que a Godoi Corretora</div>
+  <h2>Você foca no seu negócio.<br/><em>A gente cuida do plano.</em></h2>
+  <p class="section-sub">Somos corretores independentes — não trabalhamos para nenhuma operadora. Isso significa que nossa única obrigação é encontrar o melhor plano para você.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="card-icon">🏆</span>
+      <div class="card-title">Independência total</div>
+      <p class="card-text">Comparamos todas as operadoras sem preferência. Você recebe a melhor opção de custo-benefício do mercado.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Resposta em 24h</div>
+      <p class="card-text">Cotação completa com comparativo de coberturas e valores em até 48 horas úteis após o contato.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <div class="card-title">Suporte contínuo</div>
+      <p class="card-text">Você não some depois de contratar. Estamos disponíveis para resolver qualquer situação com a operadora.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💰</span>
+      <div class="card-title">Sem custo para você</div>
+      <p class="card-text">Nossa remuneração vem das operadoras. Você recebe consultoria especializada sem pagar nada a mais.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <div class="card-title">Comparativo completo</div>
+      <p class="card-text">Apresentamos um comparativo claro com coberturas, carências, coparticipação e valores de cada operadora.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏥</span>
+      <div class="card-title">Especialista em PME</div>
+      <p class="card-text">Mais de 10 anos atendendo pequenas e médias empresas. Conhecemos os planos que fazem sentido para o seu porte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<div class="steps-bg">
+  <section class="fade-up" style="padding-top: 60px; padding-bottom: 60px;">
+    <div class="section-label">Como funciona</div>
+    <h2 style="margin-bottom: 40px">Do formulário ao <em>plano contratado</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-title">Você preenche o formulário</div>
+        <p class="step-text">Dados básicos da empresa e número de colaboradores. Leva menos de 2 minutos.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-title">Analisamos as melhores opções</div>
+        <p class="step-text">Consultamos todas as operadoras parceiras e montamos um comparativo personalizado.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-title">Apresentamos as cotações</div>
+        <p class="step-text">Você recebe um comparativo claro por WhatsApp ou reunião — sem pressão, sem pressa.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-title">Você escolhe e contratamos</div>
+        <p class="step-text">Cuidamos de toda a burocracia. Você só precisa assinar e comunicar aos colaboradores.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section fade-up">
+  <p class="section-label" style="text-align:center; margin-bottom: 16px;">Pronto para começar?</p>
+  <h2 style="max-width: 560px; margin: 0 auto 16px;">Cotação gratuita em <em>menos de 2 minutos</em></h2>
+  <p>Sem compromisso. Sem custo. Só o melhor plano para sua equipe.</p>
+  <a href="#formulario" class="cta-btn">Quero minha cotação gratuita →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Godoi <span>Corretora</span> de Plano de Saúde</div>
+  <div class="footer-text">Juliano Godoi • Corretor de Seguros • SUSEP</div>
+  <div class="footer-text">© 2025 Godoi Corretora • São Paulo, SP</div>
+</footer>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">✅</div>
+  <div class="success-title">Solicitação recebida!</div>
+  <p class="success-sub">Obrigado! Entrarei em contato em até 24 horas com as melhores opções para sua empresa.</p>
+  <a href="https://wa.me/5511998927702?text=Olá%20Juliano%2C%20acabei%20de%20preencher%20o%20formulário%20do%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20planos%20de%20saúde%20para%20minha%20empresa."
+     class="success-wa" target="_blank">
+    💬 Falar agora no WhatsApp
+  </a>
+</div>
+
+<script>
+  // Form submit
+  document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const obj = Object.fromEntries(data.entries());
+
+    // WhatsApp notification to Juliano
+    const msg = `🔔 *Novo lead — Plano de Saúde PME*\n\n👤 *Nome:* ${obj.nome}\n📱 *WhatsApp:* ${obj.whatsapp}\n📧 *E-mail:* ${obj.email}\n🏢 *Empresa:* ${obj.empresa}\n👥 *Funcionários:* ${obj.funcionarios}\n🏥 *Operadora preferida:* ${obj.operadora || 'Sem preferência'}`;
+    const waUrl = `https://wa.me/5511998927702?text=${encodeURIComponent(msg)}`;
+
+    document.getElementById('successOverlay').classList.add('show');
+
+    // Auto-open WhatsApp after 1.5s
+    setTimeout(() => { window.open(waUrl, '_blank'); }, 1500);
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Phone mask
+  document.querySelector('input[name="whatsapp"]').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g,'').substring(0,11);
+    if (v.length > 6) v = `(${v.substring(0,2)}) ${v.substring(2,7)}-${v.substring(7)}`;
+    else if (v.length > 2) v = `(${v.substring(0,2)}) ${v.substring(2)}`;
+    else if (v.length > 0) v = `(${v}`;
+    e.target.value = v;
+  });
+</script>
+</body>
+</html>
